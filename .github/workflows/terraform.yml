@@ -79,7 +79,7 @@ jobs:
       - name: Trivy Terraform configuration scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          verions: '0.77.0'
+          verion: '0.77.0'
           scan-type: config
           scan-ref: .
           format: table
