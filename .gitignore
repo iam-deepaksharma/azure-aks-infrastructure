@@ -1,0 +1,14 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfplan.*
+crash.log
+crash.*.log
+*.auto.tfvars
+*.auto.tfvars.json
+# Commit .terraform.lock.hcl after running terraform init in a controlled setup.
+
+# Terraform local plans and crash dumps
+*.tfplan
+*.plan

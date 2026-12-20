@@ -1,0 +1,5 @@
+resource_group_name  = "rg-tfstate-shared"
+storage_account_name = "sttfstateexample"
+container_name       = "tfstate"
+key                  = "aks/stage.terraform.tfstate"
+use_azuread_auth     = true
