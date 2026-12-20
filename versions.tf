@@ -6,14 +6,10 @@ terraform {
       source  = "hashicorp/azurerm"
       version = "~> 4.0"
     }
-    random = {
-      source  = "hashicorp/random"
-      version = "~> 3.6"
-    }
+
   }
 
-  # Backend is configured at init time:
-  # terraform init -backend-config=backend/dev.hcl
+
   backend "azurerm" {}
 }
 
