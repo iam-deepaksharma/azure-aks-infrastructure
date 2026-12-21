@@ -106,8 +106,7 @@ variable "log_retention_days" {
 
 variable "api_server_authorized_ip_ranges" {
   type        = list(string)
-  description = "Public API server allowlist CIDRs. Prefer private AKS for production."
-  default     = []
+  description = "Public IP CIDRs allowed to access the AKS API server."
 }
 
 variable "tags" {
