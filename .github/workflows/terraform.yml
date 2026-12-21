@@ -76,15 +76,17 @@ jobs:
           tflint --init
           tflint --recursive
 
-      - name: Trivy Terraform configuration scan
-        uses: aquasecurity/trivy-action@v0.36.0
+      - name: Run Trivy Terraform Security Scan
+        uses: aquasecurity/trivy-action@0.36.0
         with:
-          verion: v0.77.0
+          version: '0.77.0'
           scan-type: config
           scan-ref: .
           format: table
-          exit-code: 1
+          exit-code: '1'
           severity: HIGH,CRITICAL
+          ignore-unfixed: true
+
 
       - name: Azure login with OIDC (plan identity)
         uses: azure/login@v2
