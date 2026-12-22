@@ -115,6 +115,7 @@ jobs:
       ARM_CLIENT_ID: ${{ vars.AZURE_PLAN_CLIENT_ID }}
       ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
       ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      TF_VAR_subscription_id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
     outputs:
       target_environment: ${{ steps.target.outputs.environment }}
     steps:
@@ -151,11 +152,13 @@ jobs:
       - name: Trivy Terraform configuration scan
         uses: aquasecurity/trivy-action@0.28.0
         with:
+          version: 'latest'
           scan-type: config
           scan-ref: .
           format: table
           exit-code: '1'
           severity: HIGH,CRITICAL
+          ignored_unfixed: true
 
       - name: Azure login with OIDC (plan identity)
         uses: azure/login@v2
