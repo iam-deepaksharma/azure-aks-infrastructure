@@ -1,4 +1,4 @@
-name: Terraform AKS
+name: Azure Kubernetes Cluster
 
 on:
   pull_request:
