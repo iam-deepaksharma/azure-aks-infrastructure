@@ -92,7 +92,7 @@ jobs:
       - name: Azure login with OIDC (plan identity)
         uses: azure/login@v2
         with:
-          client-id: ${{ vars.AZURE_PLAN_CLIENT_ID }}
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
@@ -158,12 +158,12 @@ jobs:
           format: table
           exit-code: '1'
           severity: HIGH,CRITICAL
-          ignored_unfixed: true
+          ignore-unfixed: true
 
       - name: Azure login with OIDC (plan identity)
         uses: azure/login@v2
         with:
-          client-id: ${{ vars.AZURE_PLAN_CLIENT_ID }}
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
@@ -209,7 +209,7 @@ jobs:
       - name: Azure login with OIDC (apply identity)
         uses: azure/login@v2
         with:
-          client-id: ${{ vars.AZURE_APPLY_CLIENT_ID }}
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
