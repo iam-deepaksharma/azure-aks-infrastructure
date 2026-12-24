@@ -43,9 +43,12 @@ resource "azurerm_kubernetes_cluster" "aks" {
   identity {
     type = "SystemAssigned"
   }
+    node_provisioning_profile {
+    mode = "Manual"
+  }
 
   azure_active_directory_role_based_access_control {
-    azure_rbac_enabled = true
+    azure_rbac_enabled     = true
     admin_group_object_ids = var.aks_admin_group_object_ids
   }
 
@@ -77,6 +80,7 @@ resource "azurerm_kubernetes_cluster" "aks" {
   }
 }
 
+
 resource "azurerm_kubernetes_cluster_node_pool" "user" {
   name                  = "userpool"
   kubernetes_cluster_id = azurerm_kubernetes_cluster.aks.id
@@ -103,3 +107,4 @@ resource "azurerm_kubernetes_cluster_node_pool" "user" {
     prevent_destroy = true
   }
 }
+
