@@ -106,12 +106,15 @@ variable "log_retention_days" {
 
 variable "api_server_authorized_ip_ranges" {
   type        = list(string)
-  description = "Public API server allowlist CIDRs. Prefer private AKS for production."
-  default     = []
+  description = "Public IP CIDRs allowed to access the AKS API server."
 }
 
 variable "tags" {
   type        = map(string)
   description = "Additional resource tags."
   default     = {}
+}
+variable "aks_admin_group_object_ids" {
+  description = "Microsoft Entra ID group object IDs for AKS administrators"
+  type        = list(string)
 }

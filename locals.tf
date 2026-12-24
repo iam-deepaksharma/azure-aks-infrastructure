@@ -7,7 +7,7 @@ locals {
     ManagedBy   = "Terraform"
   })
 
-  vnet_name         = "${local.name_prefix}-vnet"
-  aks_subnet_name   = "${local.name_prefix}-aks-subnet"
+  vnet_name          = "${local.name_prefix}-vnet"
+  aks_subnet_name    = "${local.name_prefix}-aks-subnet"
   log_workspace_name = "${local.name_prefix}-law"
 }
