@@ -114,3 +114,7 @@ variable "tags" {
   description = "Additional resource tags."
   default     = {}
 }
+variable "aks_admin_group_object_ids" {
+  description = "Microsoft Entra ID group object IDs for AKS administrators"
+  type        = list(string)
+}

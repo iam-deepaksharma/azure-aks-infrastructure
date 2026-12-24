@@ -19,6 +19,7 @@ user_min_count                  = 1
 user_max_count                  = 4
 log_retention_days              = 30
 api_server_authorized_ip_ranges = ["203.0.113.10/32"]
+aks_admin_group_object_ids      = ["2fd0c3ed-2ef5-4eb4-9f66-3b1072866e1b"]
 tags = {
   Owner      = "platform-team"
   CostCenter = "engineering"
