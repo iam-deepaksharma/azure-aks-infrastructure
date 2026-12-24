@@ -43,7 +43,7 @@ resource "azurerm_kubernetes_cluster" "aks" {
   identity {
     type = "SystemAssigned"
   }
-    node_provisioning_profile {
+  node_provisioning_profile {
     mode = "Manual"
   }
 
