@@ -8,6 +8,8 @@ on:
       - '**/*.tf'
       - '**/*.tfvars'
       - 'backend/**'
+      - 'modules/**'
+      - '.terraform.lock.hcl'
       - '.tflint.hcl'
       - '.trivyignore'
       - '.github/workflows/terraform.yml'
@@ -17,6 +19,8 @@ on:
       - '**/*.tf'
       - '**/*.tfvars'
       - 'backend/**'
+      - 'modules/**'
+      - '.terraform.lock.hcl'
       - '.tflint.hcl'
       - '.trivyignore'
       - '.github/workflows/terraform.yml'
@@ -56,12 +60,12 @@ jobs:
       TF_VAR_subscription_id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
     steps:
       - name: Checkout pull request
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
 
       - name: Set up Terraform
-        uses: hashicorp/setup-terraform@v3
+        uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: ${{ env.TF_VERSION }}
           terraform_wrapper: false
@@ -70,17 +74,18 @@ jobs:
         run: terraform fmt -check -recursive
 
       - name: Set up TFLint
-        uses: terraform-linters/setup-tflint@v4
+        uses: terraform-linters/setup-tflint@v6
 
       - name: Run TFLint
         run: |
           tflint --init
           tflint --recursive
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Run Trivy Terraform Security Scan
-        uses: aquasecurity/trivy-action@v0.36.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          version: 'latest'
           scan-type: config
           scan-ref: .
           format: table
@@ -90,9 +95,9 @@ jobs:
 
 
       - name: Azure login with OIDC (plan identity)
-        uses: azure/login@v2
+        uses: azure/login@v3
         with:
-          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          client-id: ${{ env.ARM_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
@@ -103,7 +108,7 @@ jobs:
         run: terraform validate
 
       - name: Terraform plan (Dev)
-        run: terraform plan -var-file=environments/dev.tfvars -out=tfplan
+        run: terraform plan -lock-timeout=5m -var-file=environments/dev.tfvars -out=tfplan
 
   main-plan:
     name: Main branch checks and Terraform plan
@@ -120,7 +125,7 @@ jobs:
       target_environment: ${{ steps.target.outputs.environment }}
     steps:
       - name: Checkout main
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Select target environment
         id: target
@@ -133,7 +138,7 @@ jobs:
           fi
 
       - name: Set up Terraform
-        uses: hashicorp/setup-terraform@v3
+        uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: ${{ env.TF_VERSION }}
           terraform_wrapper: false
@@ -142,17 +147,18 @@ jobs:
         run: terraform fmt -check -recursive
 
       - name: Set up TFLint
-        uses: terraform-linters/setup-tflint@v4
+        uses: terraform-linters/setup-tflint@v6
 
       - name: Run TFLint
         run: |
           tflint --init
           tflint --recursive
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Trivy Terraform configuration scan
-        uses: aquasecurity/trivy-action@v0.36.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          version: 'latest'
           scan-type: config
           scan-ref: .
           format: table
@@ -161,9 +167,9 @@ jobs:
           ignore-unfixed: true
 
       - name: Azure login with OIDC (plan identity)
-        uses: azure/login@v2
+        uses: azure/login@v3
         with:
-          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          client-id: ${{ env.ARM_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
@@ -174,10 +180,10 @@ jobs:
         run: terraform validate
 
       - name: Terraform plan
-        run: terraform plan -var-file=environments/${{ steps.target.outputs.environment }}.tfvars -out=tfplan
+        run: terraform plan -lock-timeout=5m -var-file=environments/${{ steps.target.outputs.environment }}.tfvars -out=tfplan
 
       - name: Upload reviewed plan
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: terraform-plan-${{ steps.target.outputs.environment }}-${{ github.run_id }}
           path: tfplan
@@ -198,18 +204,18 @@ jobs:
       TF_VAR_subscription_id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
     steps:
       - name: Checkout the exact main commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Terraform
-        uses: hashicorp/setup-terraform@v3
+        uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: ${{ env.TF_VERSION }}
           terraform_wrapper: false
 
       - name: Azure login with OIDC (apply identity)
-        uses: azure/login@v2
+        uses: azure/login@v3
         with:
-          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          client-id: ${{ env.ARM_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
@@ -217,9 +223,9 @@ jobs:
         run: terraform init -backend-config=backend/${{ needs.main-plan.outputs.target_environment }}.hcl
 
       - name: Download the plan from this workflow run
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: terraform-plan-${{ needs.main-plan.outputs.target_environment }}-${{ github.run_id }}
 
       - name: Apply the exact saved plan
-        run: terraform apply -auto-approve tfplan
+        run: terraform apply -lock-timeout=5m -auto-approve tfplan
