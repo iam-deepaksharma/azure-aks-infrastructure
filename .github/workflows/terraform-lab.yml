@@ -72,9 +72,9 @@ jobs:
         - name: azure login
           uses: azure/login@v2
           with:
-            client_id: ${{vars.AZURE_CLIENT_ID}}
-            tenant_id: ${{vars.AZURE_TENANT_ID}}
-            subscription_id: ${{vars.AZURE_SUBSCRIPTION_ID}}
+            client-id: ${{vars.AZURE_CLIENT_ID}}
+            tenant-id: ${{vars.AZURE_TENANT_ID}}
+            subscription-id: ${{vars.AZURE_SUBSCRIPTION_ID}}
         
         - name: setup terraform
           uses: hashicorp/setup-terraform@v3
