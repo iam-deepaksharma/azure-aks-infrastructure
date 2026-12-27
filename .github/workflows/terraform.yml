@@ -1,25 +1,25 @@
 name: Terraform AKS
 
 on:
-  pull_request:
-    branches: [main]
-    types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - '**/*.tf'
-      - '**/*.tfvars'
-      - 'backend/**'
-      - '.tflint.hcl'
-      - '.trivyignore'
-      - '.github/workflows/terraform.yml'
-  push:
-    branches: [main]
-    paths:
-      - '**/*.tf'
-      - '**/*.tfvars'
-      - 'backend/**'
-      - '.tflint.hcl'
-      - '.trivyignore'
-      - '.github/workflows/terraform.yml'
+  # pull_request:
+  #   branches: [main]
+  #   types: [opened, synchronize, reopened, ready_for_review]
+  #   paths:
+  #     - '**/*.tf'
+  #     - '**/*.tfvars'
+  #     - 'backend/**'
+  #     - '.tflint.hcl'
+  #     - '.trivyignore'
+  #     - '.github/workflows/terraform.yml'
+  # push:
+  #   branches: [main]
+  #   paths:
+  #     - '**/*.tf'
+  #     - '**/*.tfvars'
+  #     - 'backend/**'
+  #     - '.tflint.hcl'
+  #     - '.trivyignore'
+  #     - '.github/workflows/terraform.yml'
   workflow_dispatch:
     inputs:
       environment:
